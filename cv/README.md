@@ -31,8 +31,8 @@ the build exits with an error instead of quietly falling back to a system font.
 - Plain HTML; edit entries in place. Dates go in `.when`, content in `.what`
   (or the `.pub` blocks for publications).
 - Wrap your own name in author lists in `<b class="me">Eric Whitmire</b>`.
-- Publications are one list, newest first, numbered oldest = 1. Honors and
-  Advising cite them as `[n]`; after adding a paper, renumber and update those.
+- Publications are one list, newest first, unnumbered. The date column shows
+  the year on the first entry of each year only.
 - Notes to self go in an element with `class="todo"` and start with
   `TODO(Eric):`. They are hidden in final builds. `grep -n "TODO(Eric)" cv/cv.html`
   lists them.
