@@ -26,11 +26,14 @@ jobs:
       LANG: C.UTF-8
       LC_ALL: C.UTF-8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: ruby/setup-ruby@v1
         with:
-          # Ruby version comes from .ruby-version
+          # GitHub Pages builds with Ruby 3.3. Pinned here rather than read
+          # from .ruby-version (3.2.6), which has no prebuilt binary on
+          # current ubuntu-latest runners.
+          ruby-version: '3.3'
           bundler-cache: true
 
       - name: Build site
