@@ -26,8 +26,8 @@ regenerated PDF together with the `cv.html` change.
 - Plain HTML; edit entries in place. Dates go in `.when`, content in `.what`
   (or the `.pub` blocks for publications).
 - Wrap your own name in author lists in `<b class="me">Eric Whitmire</b>`.
-- Publication numbers (J#, C#) are stable: give a new paper the next number so
-  cross-references like `[C12]` in Honors stay correct.
+- Publication numbers run chronologically. Cross-references like `[C12]` in
+  Honors only cite C1–C12; grep for `[C` before renumbering earlier papers.
 - Notes to self go in an element with `class="todo"` and start with
   `TODO(Eric):`. They are hidden in final builds. `grep -n "TODO(Eric)" cv/cv.html`
   lists them.
