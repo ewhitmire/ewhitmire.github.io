@@ -15,6 +15,21 @@ bundle exec jekyll serve
 # Visit http://localhost:4000
 ```
 
+## Checks (CI)
+
+Every pull request and push to `master` runs `.github/workflows/ci.yml`, which
+builds the site with the same `github-pages` gem GitHub Pages uses and then runs
+[html-proofer](https://github.com/gjtorikian/html-proofer) on the output. It
+fails on broken builds, missing PDFs/thumbnails, broken internal links, and
+`http://` links (use `https://`). External links are not checked.
+
+Run the same checks locally:
+
+```bash
+bundle exec jekyll build --strict_front_matter
+bundle exec htmlproofer ./_site --disable-external
+```
+
 ## Updating Content
 
 ### Adding a New Publication
