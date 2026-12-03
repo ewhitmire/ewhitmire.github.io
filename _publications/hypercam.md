@@ -12,7 +12,7 @@ authors:
 - Marcel Gavriliu
 - Gaetano Borriello
 - patel
-conference: UbiComp '15
+conference: ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp), 2015
 award: Honorable Mention Award
 pdf: "/pdfs/hypercam.pdf"
 image: "/images/pubs/hypercam.jpg"

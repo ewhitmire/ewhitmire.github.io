@@ -5,7 +5,8 @@ Personal website for Eric Whitmire. Built with Jekyll, deployed via GitHub Pages
 ## Local Development
 
 ```bash
-# Install dependencies
+# Install dependencies (if the build fails with "Invalid US-ASCII character",
+# run `export LANG=C.UTF-8` first)
 bundle install
 
 # Run local server
@@ -53,11 +54,16 @@ Edit `_data/members.yml`:
   status: alumni
 ```
 
+Optional fields (`pdf`, `video`, `award`, `thumbnail`) can be omitted or left
+empty; empty values are not rendered. `thumbnail` is a path like
+`/images/pubs/name_thumb.jpg` (shown at 140×95, so keep it small).
+
 ### Updating Bio/Copy
 
-- **Hero section**: Edit lines 6-15 in `index.html`
-- **About section**: Edit lines 93-101 in `index.html`
+- **Hero + bio**: the `<section class="hero">` block at the top of `index.html`
+  (name, role, tagline, and the bio paragraphs)
 - **Contact info**: Edit `_config.yml` for email, GitHub, LinkedIn, Scholar URL
+- **Site description / social preview text**: `description` in `_config.yml`
 
 ### Updating CV
 
@@ -74,7 +80,7 @@ Replace the file at `pdfs/whitmire_cv_web.pdf`
 ├── _layouts/            # Page templates
 ├── _sass/               # SCSS stylesheets
 ├── css/main.scss        # Main stylesheet (imports partials)
-├── images/              # Images (portrait, etc.)
+├── images/              # Portrait (images/ewhitmire.jpg) and pubs/ thumbnails
 └── pdfs/                # PDF files (CV, papers)
 ```
 
@@ -82,5 +88,11 @@ Replace the file at `pdfs/whitmire_cv_web.pdf`
 
 - Typography-first design with system fonts
 - Minimal dependencies (no Bootstrap, no jQuery)
-- Publications grouped by year, older years collapsed
+- Publications grouped by year (newest first), each with an optional thumbnail
 - Mobile-responsive, optimized for desktop reading
+
+## Hosting
+
+- Served by GitHub Pages from `master` at https://www.ericwhitmire.com (see `CNAME`).
+- `url` in `_config.yml` must stay the `www` address; it drives canonical and Open Graph URLs.
+- Internal docs (`CHANGELOG.md`, `AUDIT.md`, this README) are excluded from the build via `exclude:` in `_config.yml`.
