@@ -32,8 +32,8 @@ const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'n
 const footerFont = fs.readFileSync(path.join(__dirname, 'fonts', 'Inter-Regular.woff2')).toString('base64');
 const footer = `
   <style>@font-face { font-family: "CV Inter"; src: url(data:font/woff2;base64,${footerFont}) format("woff2"); }</style>
-  <div style="width:100%; font-family: 'CV Inter', sans-serif; font-size:7.5pt; color:#777;
-              padding:0 0.65in; display:flex; justify-content:space-between;">
+  <div style="width:100%; font-family: 'CV Inter', sans-serif; font-size:7.5pt; color:#8a909a; letter-spacing:0.01em;
+              padding:0 0.7in; display:flex; justify-content:space-between;">
     <span>Eric Whitmire · Curriculum Vitae · Updated ${updated}${draft ? ' · DRAFT' : ''}</span>
     <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
   </div>`;
