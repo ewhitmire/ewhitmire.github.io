@@ -16,4 +16,4 @@ markdown: kramdown
 sass:
   load_paths:
   - _sass
-exclude: ['cv', '.gitignore', 'Gemfile', 'Gemfile.lock', 'README.md', 'CHANGELOG.md', 'AUDIT.md', '.ruby-version']
+exclude: ['cv', '.gitignore', 'vendor', 'Gemfile', 'Gemfile.lock', 'README.md', 'CHANGELOG.md', 'AUDIT.md', '.ruby-version']

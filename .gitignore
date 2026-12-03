@@ -11,3 +11,4 @@ resources/files
 resources/pdfs
 .idea/
 !cv/package.json
+vendor/

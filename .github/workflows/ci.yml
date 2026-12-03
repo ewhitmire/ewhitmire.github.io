@@ -1,0 +1,43 @@
+name: CI
+
+# Builds the site the same way GitHub Pages does (github-pages gem) and checks
+# the output for broken internal links and missing images/PDFs. External links
+# are not checked: sites like YouTube, ACM and Scholar block bots and would
+# make this flaky.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          # GitHub Pages builds with Ruby 3.3. Pinned here rather than read
+          # from .ruby-version (3.2.6), which has no prebuilt binary on
+          # current ubuntu-latest runners.
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build --strict_front_matter
+
+      - name: Check internal links and images
+        run: bundle exec htmlproofer ./_site --disable-external
