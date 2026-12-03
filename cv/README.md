@@ -49,4 +49,4 @@ the build exits with an error instead of quietly falling back to a system font.
 | `cv.html` | CV content and styles |
 | `build.js` | Renders `cv.html` to PDF |
 | `package.json`, `package-lock.json` | Pin Playwright (the repo `.gitignore` excludes `package.json` everywhere except here) |
-| `fonts/` | Lato 2.015 Regular and Bold (unmodified), SIL OFL 1.1 |
+| `fonts/` | Lato 2.015 Regular, Italic and Bold (unmodified), SIL OFL 1.1 |

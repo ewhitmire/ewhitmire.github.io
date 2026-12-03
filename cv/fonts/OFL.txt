@@ -1,4 +1,4 @@
-Lato-Regular.ttf and Lato-Bold.ttf are unmodified copies of Lato 2.015 from
+Lato-Regular.ttf, Lato-Bold.ttf and Lato-Italic.ttf are unmodified copies of Lato 2.015 from
 https://github.com/google/fonts/tree/main/ofl/lato (Lato by Łukasz Dziedzic, latofonts.com).
 They are not subset or converted: the license reserves the name "Lato" for unmodified files.
 
