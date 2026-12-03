@@ -47,6 +47,8 @@ date: YYYY-MM-DD
 pdf: /pdfs/filename.pdf
 video: https://youtube.com/watch?v=xxx  # optional
 award: Best Paper Award  # optional
+doi: 10.1145/xxxxxxx.xxxxxxx  # optional, bare DOI; rendered as a DOI link
+thumbnail: /images/pubs/name_thumb.jpg  # optional
 ---
 ```
 
@@ -57,6 +59,14 @@ award: Best Paper Award  # optional
 4. Add the PDF to the `pdfs/` directory
 
 5. Rebuild the site to see changes
+
+### Finding new publications
+
+`scripts/discover_publications.py` checks Eric's ORCID profile for papers not yet
+in `_publications/` (requires [pixi](https://pixi.sh): `pixi run discover-pubs`).
+The `/update-pubs` Claude Code command (`.claude/commands/update-pubs.md`) walks
+through adding each one. Note that ORCID is incomplete (e.g. it lacks ElectroRing,
+RotoWrist, and the ISMAR 2020 gaze paper), so also check Google Scholar.
 
 ### Adding a New Collaborator
 
@@ -69,7 +79,7 @@ Edit `_data/members.yml`:
   status: alumni
 ```
 
-Optional fields (`pdf`, `video`, `award`, `thumbnail`) can be omitted or left
+Optional fields (`pdf`, `video`, `award`, `thumbnail`, `doi`) can be omitted or left
 empty; empty values are not rendered. `thumbnail` is a path like
 `/images/pubs/name_thumb.jpg` (shown at 140×95, so keep it small).
 
