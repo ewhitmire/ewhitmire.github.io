@@ -85,7 +85,9 @@
   .row, .pub { display: grid; grid-template-columns: var(--date-col) 1fr; column-gap: var(--gutter);
                margin-bottom: 5pt; break-inside: avoid; }
   .when { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-  .row .what .title, .pub .title { font-weight: 700; }
+  .row .what .title { font-weight: 700; }
+  .pub .title { font-weight: 400; color: var(--text); }
+  .pub .authors { color: var(--muted); }
   .loc { font-weight: 400; color: var(--muted); }
   .row .what .desc { color: var(--muted); }
   .tight .row { margin-bottom: 1.5pt; }
@@ -97,7 +99,7 @@
   .pub .authors, .pub .venue { display: inline; }
   .pub .authors::after { content: "."; }
   .pub .venue { color: var(--muted); white-space: nowrap; }
-  .me { font-weight: 700; }
+  .me { font-weight: 700; color: var(--text); }
   .award { color: var(--award); }
   .award::before { content: "· "; color: var(--faint); font-weight: 400; }
   .note { color: var(--muted); font-size: 8.6pt; margin: 4pt 0 0 calc(var(--date-col) + var(--gutter)); }
