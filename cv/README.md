@@ -22,7 +22,7 @@ The build lists every remaining TODO note when it finishes. Commit the
 regenerated PDF together with the `cv.html` change.
 
 The build is reproducible across machines: Playwright is pinned in
-`package-lock.json`, and the font (Inter) is bundled in `fonts/`, so the output
+`package-lock.json`, and the font (Lato 2.015) is bundled in `fonts/`, so the output
 doesn't depend on what's installed locally. If the bundled fonts fail to load,
 the build exits with an error instead of quietly falling back to a system font.
 
@@ -36,9 +36,11 @@ the build exits with an error instead of quietly falling back to a system font.
 - Notes to self go in an element with `class="todo"` and start with
   `TODO(Eric):`. They are hidden in final builds. `grep -n "TODO(Eric)" cv/cv.html`
   lists them.
-- The bundled fonts cover Latin (including accented letters such as "ş") and
-  common punctuation. A character outside that range renders in a fallback
-  font. See `fonts/OFL.txt` for the license and how the files were made.
+- Typography: Lato regular and bold only, no accent colour (red marks awards).
+  The running footer is drawn with CSS `@page` margin boxes in `build.js`, so it
+  uses the same bundled font.
+- `fonts/` holds unmodified Lato TTFs. Don't subset or convert them: the SIL OFL
+  reserves the name "Lato" for unmodified files. See `fonts/OFL.txt`.
 
 ## Files
 
@@ -47,4 +49,4 @@ the build exits with an error instead of quietly falling back to a system font.
 | `cv.html` | CV content and styles |
 | `build.js` | Renders `cv.html` to PDF |
 | `package.json`, `package-lock.json` | Pin Playwright (the repo `.gitignore` excludes `package.json` everywhere except here) |
-| `fonts/` | Inter 400/400 italic/500/600 as WOFF2 subsets, SIL OFL 1.1 |
+| `fonts/` | Lato 2.015 Regular and Bold (unmodified), SIL OFL 1.1 |

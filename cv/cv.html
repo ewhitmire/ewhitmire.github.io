@@ -19,16 +19,14 @@
 <meta charset="utf-8">
 <title>Eric Whitmire · Curriculum Vitae</title>
 <style>
-  /* Bundled Inter subset (cv/fonts, SIL OFL 1.1) so the PDF renders the same on any machine. */
-  @font-face { font-family: "CV Inter"; font-weight: 400; font-style: normal; src: url("fonts/Inter-Regular.woff2") format("woff2"); }
-  @font-face { font-family: "CV Inter"; font-weight: 400; font-style: italic; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
-  @font-face { font-family: "CV Inter"; font-weight: 500; font-style: normal; src: url("fonts/Inter-Medium.woff2") format("woff2"); }
-  @font-face { font-family: "CV Inter"; font-weight: 600; font-style: normal; src: url("fonts/Inter-SemiBold.woff2") format("woff2"); }
+  /* Bundled Lato 2.015 (cv/fonts, SIL OFL 1.1) so the PDF renders the same on any machine. */
+  @font-face { font-family: "CV Lato"; font-weight: 400; font-style: normal; src: url("fonts/Lato-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "CV Lato"; font-weight: 700; font-style: normal; src: url("fonts/Lato-Bold.ttf") format("truetype"); }
   /*
     Type system
-    - One family (Inter), three weights: 400 text, 500 secondary emphasis, 600 headings/titles.
-    - Sizes: 9.4pt text, 8.4pt small (section labels, footnotes), 11pt role, 24pt name.
-    - Colour: near-black text, one grey for secondary text, one accent for section labels only.
+    - One family (Lato), two weights: 400 text, 700 titles and section labels.
+    - Sizes: 9.8pt text, 8.6pt small (footnotes), 11pt section labels and role, 28pt name.
+    - Colour: near-black text and greys only; red is reserved for awards.
     - Vertical rhythm: 5pt between entries, 12pt between sections.
   */
   @page { size: Letter; margin: 0.62in 0.7in 0.7in 0.7in; }
@@ -36,7 +34,7 @@
     --text: #16181d;
     --muted: #5d6470;
     --faint: #8a909a;
-    --accent: #1d4ed8;
+    --accent: #16181d;
     --rule: #dcdfe4;
     --award: #b42318;
     --date-col: 1.02in;
@@ -46,12 +44,14 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0;
-    font-family: "CV Inter", sans-serif;
-    font-size: 9.4pt;
+    font-family: "CV Lato", sans-serif;
+    font-size: 9.8pt;
     line-height: 1.38;
     color: var(--text);
     background: #fff;
     font-kerning: normal;
+    /* Lato joins "ti"/"tt" in its standard ligatures; they look fussy at text sizes. */
+    font-variant-ligatures: no-common-ligatures;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; text-decoration: none; }
@@ -61,50 +61,51 @@
   /* Header */
   header { display: flex; justify-content: space-between; align-items: flex-end;
            padding-bottom: 9pt; margin-bottom: 11pt; border-bottom: 0.75pt solid var(--text); }
-  header h1 { white-space: nowrap; font-size: 24pt; font-weight: 600; margin: 0;
-              letter-spacing: -0.022em; line-height: 1; }
+  header h1 { white-space: nowrap; font-size: 28pt; font-weight: 400; margin: 0;
+              text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; }
   header .role { font-size: 11pt; color: var(--muted); margin-top: 5pt; letter-spacing: -0.003em; }
-  header .contact { text-align: right; font-size: 9.4pt; line-height: 1.55; color: var(--muted); }
+  header .contact { text-align: right; font-size: 9.8pt; line-height: 1.55; color: var(--muted); }
 
   .summary p { margin: 0 0 5pt 0; max-width: 6.6in; }
-  .summary p.lede { font-weight: 500; color: var(--text); }
+  .summary p.lede { font-weight: 700; color: var(--text); }
 
   /* Sections */
   section { margin-top: 12pt; }
+  section.keep { break-inside: avoid; }  /* short sections never split across pages */
   h2 {
-    font-size: 8.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em;
+    font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
     color: var(--accent); margin: 0 0 7pt 0; padding-bottom: 3.5pt;
     border-bottom: 0.5pt solid var(--rule);
     break-after: avoid;
   }
-  h3 { font-size: 9.4pt; font-weight: 500; margin: 10pt 0 5pt 0; color: var(--muted);
+  h3 { font-size: 9.8pt; font-weight: 400; margin: 10pt 0 5pt 0; color: var(--muted);
        break-after: avoid; }
 
   /* Two-column rows: label/date on the left, content on the right */
   .row, .pub { display: grid; grid-template-columns: var(--date-col) 1fr; column-gap: var(--gutter);
                margin-bottom: 5pt; break-inside: avoid; }
   .when { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-  .row .what .title, .pub .title { font-weight: 600; letter-spacing: -0.003em; }
+  .row .what .title, .pub .title { font-weight: 700; }
   .loc { font-weight: 400; color: var(--muted); }
   .row .what .desc { color: var(--muted); }
   .tight .row { margin-bottom: 1.5pt; }
 
   /* Publications */
-  .pub .when { color: var(--faint); font-weight: 500; }
+  .pub .when { color: var(--faint); }
   /* Authors and venue share a line, citation style: "A, B, C. Venue 2024".
      The venue never breaks internally; if it doesn't fit it moves down whole. */
   .pub .authors, .pub .venue { display: inline; }
   .pub .authors::after { content: "."; }
   .pub .venue { color: var(--muted); white-space: nowrap; }
-  .me { font-weight: 600; }
-  .award { color: var(--award); font-weight: 500; }
+  .me { font-weight: 700; }
+  .award { color: var(--award); }
   .award::before { content: "· "; color: var(--faint); font-weight: 400; }
-  .note { color: var(--muted); font-size: 8.4pt; margin: 4pt 0 0 calc(var(--date-col) + var(--gutter)); }
+  .note { color: var(--muted); font-size: 8.6pt; margin: 4pt 0 0 calc(var(--date-col) + var(--gutter)); }
 
   /* TODOs: hidden in final builds, loud in draft builds */
   .todo { display: none; }
   html.draft .todo {
-    display: inline; background: #fef08a; color: #7c2d12; font-weight: 600;
+    display: inline; background: #fef08a; color: #7c2d12; font-weight: 700;
     font-style: normal; font-size: 8.6pt; padding: 0 3pt; border-radius: 2pt;
     outline: 1px dashed #ca8a04;
   }
@@ -578,19 +579,7 @@
   <p class="note">* Equal contribution</p>
 </section>
 
-<!-- ===================================================================== -->
-<section>
-  <h2>Patents</h2>
-  <div class="todo">TODO(Eric): replace these 2019-era entries with granted patent titles and numbers, and add patents filed or granted since 2019. Not filled in because there is no source for them in the repo.</div>
-  <div class="tight">
-    <div class="row"><div class="when">2017</div><div class="what">Patent application filed with USPTO in 2017 with Microsoft Research</div></div>
-    <div class="row"><div class="when">2016</div><div class="what">Patent application filed with USPTO in 2016 with Oculus Research</div></div>
-    <div class="row"><div class="when">2015</div><div class="what">Patent application filed with USPTO in 2015 with Oculus Research</div></div>
-  </div>
-</section>
-
-<!-- ===================================================================== -->
-<section>
+<section class="keep">
   <h2>Invited Talks</h2>
   <div class="todo">TODO(Eric): add talks since 2019, if any.</div>
   <div class="row">
@@ -608,6 +597,19 @@
     </div>
   </div>
 </section>
+
+<!-- ===================================================================== -->
+<section class="keep">
+  <h2>Patents</h2>
+  <div class="todo">TODO(Eric): replace these 2019-era entries with granted patent titles and numbers, and add patents filed or granted since 2019. Not filled in because there is no source for them in the repo.</div>
+  <div class="tight">
+    <div class="row"><div class="when">2017</div><div class="what">Patent application filed with USPTO in 2017 with Microsoft Research</div></div>
+    <div class="row"><div class="when">2016</div><div class="what">Patent application filed with USPTO in 2016 with Oculus Research</div></div>
+    <div class="row"><div class="when">2015</div><div class="what">Patent application filed with USPTO in 2015 with Oculus Research</div></div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
 
 <!-- Press: the 2019 CV had no press section. This whole section is hidden in
      final builds until it has real entries; drop the "todo-section" class once

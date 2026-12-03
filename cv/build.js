@@ -7,7 +7,6 @@
 //
 // Run `npm ci && npm run setup` in cv/ once first. See cv/README.md.
 
-const fs = require('fs');
 const path = require('path');
 
 let chromium;
@@ -27,16 +26,14 @@ const src = path.join(__dirname, 'cv.html');
 
 const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-// The footer is rendered in a separate context that can't load the page's
-// fonts, so embed the regular weight inline.
-const footerFont = fs.readFileSync(path.join(__dirname, 'fonts', 'Inter-Regular.woff2')).toString('base64');
-const footer = `
-  <style>@font-face { font-family: "CV Inter"; src: url(data:font/woff2;base64,${footerFont}) format("woff2"); }</style>
-  <div style="width:100%; font-family: 'CV Inter', sans-serif; font-size:7.5pt; color:#8a909a; letter-spacing:0.01em;
-              padding:0 0.7in; display:flex; justify-content:space-between;">
-    <span>Eric Whitmire · Curriculum Vitae · Updated ${updated}${draft ? ' · DRAFT' : ''}</span>
-    <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
-  </div>`;
+// Running footer, drawn in the page's bottom margin with CSS margin boxes so it
+// uses the same bundled font as the body (Chromium's footerTemplate can't load it).
+const footerStyle = 'font-family: "CV Lato", sans-serif; font-size: 7.5pt; color: #8a909a; letter-spacing: 0.01em;';
+const footerCss = `
+  @page {
+    @bottom-left  { content: "Eric Whitmire · Curriculum Vitae · Updated ${updated}${draft ? ' · DRAFT' : ''}"; ${footerStyle} }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); ${footerStyle} }
+  }`;
 
 (async () => {
   let browser;
@@ -50,11 +47,12 @@ const footer = `
   const page = await browser.newPage();
   await page.goto('file://' + src, { waitUntil: 'load' });
   if (draft) await page.evaluate(() => document.documentElement.classList.add('draft'));
+  await page.addStyleTag({ content: footerCss });
 
   // Fail rather than silently falling back to a system font.
   const fontsOk = await page.evaluate(async () => {
     await document.fonts.ready;
-    const faces = [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'CV Inter');
+    const faces = [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'CV Lato');
     await Promise.all(faces.map(f => f.load().catch(() => {})));
     return faces.length > 0 && faces.every(f => f.status === 'loaded');
   });
@@ -71,9 +69,6 @@ const footer = `
     format: 'Letter',
     printBackground: true,
     preferCSSPageSize: true,
-    displayHeaderFooter: true,
-    headerTemplate: '<span></span>',
-    footerTemplate: footer,
   });
   await browser.close();
 
