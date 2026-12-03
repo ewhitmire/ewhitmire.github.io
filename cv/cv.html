@@ -37,8 +37,8 @@
   body {
     margin: 0;
     font-family: "CV Inter", sans-serif;
-    font-size: 9.6pt;
-    line-height: 1.38;
+    font-size: 9.3pt;
+    line-height: 1.34;
     color: var(--text);
     background: #fff;
   }
@@ -54,7 +54,7 @@
   .summary { margin: 0 0 4pt 0; }
   .summary p { margin: 0 0 4pt 0; }
 
-  section { margin-top: 10pt; }
+  section { margin-top: 8pt; }
   h2 {
     font-size: 10.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--accent); margin: 0 0 5pt 0; padding-bottom: 2pt;
@@ -65,17 +65,17 @@
 
   /* Two-column rows: date on the left, content on the right */
   .row { display: grid; grid-template-columns: var(--date-col) 1fr; column-gap: 12pt;
-         margin-bottom: 5pt; break-inside: avoid; }
+         margin-bottom: 4pt; break-inside: avoid; }
   .row .when { color: var(--muted); text-align: right; }
   .row .what .title { font-weight: 600; }
   .row .what .sub { color: var(--text); }
   .row .what .desc { color: var(--muted); }
   .row .what ul { margin: 0; padding-left: 12pt; }
-  .tight .row { margin-bottom: 1.5pt; }
+  .tight .row { margin-bottom: 0.5pt; }
 
   /* Publications */
   .pub { display: grid; grid-template-columns: var(--date-col) 1fr; column-gap: 12pt;
-         margin-bottom: 5pt; break-inside: avoid; }
+         margin-bottom: 4pt; break-inside: avoid; }
   .pub .when { color: var(--muted); text-align: right; }
   .pub .when .num { display: inline-block; min-width: 2.4em; text-align: right; color: var(--text); font-weight: 600; margin-left: 6pt; }
   .pub .title { font-weight: 600; }
@@ -122,7 +122,7 @@
   <h2>Professional Experience</h2>
 
   <div class="row">
-    <div class="when"><span class="todo">TODO(Eric): start year</span> – present</div>
+    <div class="when"><span class="todo">TODO(Eric): start year –</span>Present</div>
     <div class="what">
       <div class="title">Meta Reality Labs</div>
       <div class="sub">Research Scientist; research tech lead</div>
