@@ -3,5 +3,7 @@ title: 'Contextra: Detecting Object Grasps With Low-Power Cameras and Sensor Fus
 authors: ['Nathan DeVrio', 'Roger Boldu', whitmire, 'Wolf Kienzle']
 conference: Proceedings of the ACM on Human-Computer Interaction (MobileHCI), 2025
 date: 2025-09-09
+pdf: /pdfs/contextra.pdf
 doi: 10.1145/3743741
+thumbnail: /images/pubs/contextra_thumb.jpg
 ---
