@@ -18,6 +18,11 @@
 <meta charset="utf-8">
 <title>Eric Whitmire · Curriculum Vitae</title>
 <style>
+  /* Bundled Inter subset (cv/fonts, SIL OFL 1.1) so the PDF renders the same on any machine. */
+  @font-face { font-family: "CV Inter"; font-weight: 400; font-style: normal; src: url("fonts/Inter-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "CV Inter"; font-weight: 400; font-style: italic; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
+  @font-face { font-family: "CV Inter"; font-weight: 500; font-style: normal; src: url("fonts/Inter-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "CV Inter"; font-weight: 600; font-style: normal; src: url("fonts/Inter-SemiBold.woff2") format("woff2"); }
   @page { size: Letter; margin: 0.6in 0.65in 0.7in 0.65in; }
   :root {
     --text: #1a1a1a;
@@ -31,7 +36,7 @@
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0;
-    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "CV Inter", sans-serif;
     font-size: 9.6pt;
     line-height: 1.38;
     color: var(--text);
