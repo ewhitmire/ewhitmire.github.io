@@ -1,9 +1,10 @@
 ---
 title: 'AuraRing: Precise Electromagnetic Finger Tracking'
 authors: [parizi, whitmire, patel]
-conference: Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), 2020
-date: 2020-03-18
+conference: Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT), 2019
+date: 2019-12-11
 pdf: /pdfs/auraring.pdf
+doi: 10.1145/3369831
 video: https://www.youtube.com/watch?v=j6p9zqXpTF0
 video_embed: '<iframe width="560" height="315" src="https://www.youtube.com/watch?v=j6p9zqXpTF0&feature=youtu.be" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
 image: /images/pubs/auraRing.JPG
