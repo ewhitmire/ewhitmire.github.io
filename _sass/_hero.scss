@@ -75,7 +75,9 @@
 }
 
 .hero-bio {
-  margin-top: 1.5rem;
+  // Same gap as between the bio's own paragraphs (.about-text p), so the
+  // intro and bio read as one continuous block.
+  margin-top: 0.75rem;
 }
 
 .hero-bullets {
