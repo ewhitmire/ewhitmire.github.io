@@ -6,6 +6,7 @@
 {%- assign video = include.pub.video | default: nil -%}
 {%- assign award = include.pub.award | default: nil -%}
 {%- assign thumbnail = include.pub.thumbnail | default: nil -%}
+{%- assign doi = include.pub.doi | default: nil -%}
 <div class="pub-item{% if thumbnail %} has-thumbnail{% endif %}">
   {% if thumbnail %}
   <div class="pub-thumbnail">
@@ -22,10 +23,11 @@
     <div class="pub-venue">
       {{ include.pub.conference }}{% if award %}<span class="pub-award">{{ award }}</span>{% endif %}
     </div>
-    {% if pdf or video %}
+    {% if pdf or video or doi %}
     <div class="pub-links">
       {% if pdf %}<a href="{{ pdf }}">PDF</a>{% endif %}
       {% if video %}<a href="{{ video }}" target="_blank" rel="noopener">Video</a>{% endif %}
+      {% if doi %}<a href="https://doi.org/{{ doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
     </div>
     {% endif %}
   </div>
