@@ -24,7 +24,7 @@
   /*
     Type system
     - One family (Lato), two weights: 400 text, 700 titles and section labels.
-    - Sizes: 9.8pt text, 8.6pt small (footnotes), 11pt section labels and role, 28pt name.
+    - Sizes: 9.6pt text, 8.6pt small (footnotes), 11pt section labels and role, 28pt name.
     - Colour: near-black text and greys only; red is reserved for awards.
     - Vertical rhythm: 5pt between entries, 12pt between sections.
   */
@@ -44,7 +44,7 @@
   body {
     margin: 0;
     font-family: "CV Lato", sans-serif;
-    font-size: 9.8pt;
+    font-size: 9.6pt;
     line-height: 1.38;
     color: var(--text);
     background: #fff;
@@ -65,7 +65,7 @@
   header .role { font-size: 11pt; color: var(--muted); margin-top: 5pt; letter-spacing: -0.003em; }
   header .contact { text-align: right; font-size: 9.8pt; line-height: 1.55; color: var(--muted); }
 
-  .summary p { margin: 0 0 5pt 0; max-width: 6.6in; }
+  .summary p { margin: 0 0 5pt 0; }
   .summary p.lede { font-weight: 700; color: var(--text); }
 
   /* Sections */
@@ -274,7 +274,7 @@
       <div class="title">North Carolina State University<span class="loc">, Raleigh, NC</span></div>
       <div class="sub">BS in Computer Science; BS in Biomedical Engineering; Minor in Cognitive Science</div>
       <div class="sub">Park Scholarship Recipient</div>
-      <div class="todo">TODO(Eric): the 2019 CV listed "GPA: 4.00 / 4.00". Dropped here as is usual for a senior CV; add it back if you want it.</div>
+      <div class="sub">GPA: 4.00 / 4.00</div>
     </div>
   </div>
 </section>
@@ -282,9 +282,7 @@
 <!-- ===================================================================== -->
 <section>
   <h2>Honors, Grants, and Awards</h2>
-  <div class="todo">TODO(Eric): add any honors or awards since 2019 (paper awards, internal awards, etc.).</div>
-  <div class="todo">TODO(Eric): AuraRing was reprinted as a Communications of the ACM Research Highlight (CACM 65(10), 2022, DOI 10.1145/3556639, per Crossref). List it here as an honor?</div>
-  <div class="todo">TODO(Eric): the website lists the CHI 2018, CHI 2016 and UbiComp 2015 papers as "Honorable Mention Award"; the 2019 CV calls them "Best Paper Nominee". Kept the 2019 CV wording. Pick one and make both consistent.</div>
+  <div class="todo">TODO(Eric): award wording for CHI 2018, CHI 2016 and UbiComp 2015 (Best Paper Nominee vs. Honorable Mention): Ori is checking each venue's official naming.</div>
 
   <div class="tight">
     <div class="row"><div class="when">2025</div><div class="what">Best Paper Award at MobileHCI 2025 for Contextra</div></div>
@@ -632,7 +630,6 @@
 
 <section class="keep">
   <h2>Invited Talks</h2>
-  <div class="todo">TODO(Eric): add other talks since 2019, if any.</div>
   <div class="row">
     <div class="when">2023</div>
     <div class="what">
@@ -743,7 +740,12 @@
 <!-- ===================================================================== -->
 <section>
   <h2>Advising and Mentoring</h2>
-  <div class="todo">TODO(Eric): add interns and other mentees at Meta, if you want them listed.</div>
+  <div class="row">
+    <div class="when">2019–Present</div>
+    <div class="what">
+      <span class="title">Meta Reality Labs</span><span class="loc">. Interns and mentees: Karan Ahuja, Roger Boldu, Samarth Chopra, Nathan DeVrio, Daehwa Kim, Zixiong Su, Ryo Takahashi, Anandghan Waghmare</span>
+    </div>
+  </div>
   <div class="row">
     <div class="when">Fall 2016 – Spring 2018</div>
     <div class="what">
@@ -790,7 +792,7 @@
 <!-- ===================================================================== -->
 <section>
   <h2>Service and Outreach</h2>
-  <div class="todo">TODO(Eric): committee roles below were found on public organizer pages; add reviewing since 2019 and anything else.</div>
+  <div class="todo">TODO(Eric): reviewing since 2019: Ori is compiling it from your email.</div>
   <div class="tight">
     <div class="row"><div class="when">2026</div><div class="what">Paper Committee, CVPR 2026 Workshop “Sense of Space: Multi-Sensory Modeling for Embodied Intelligence”</div></div>
     <div class="row"><div class="when">2025</div><div class="what">Demos Chair, UIST 2025</div></div>
@@ -831,16 +833,17 @@
   </div>
 </section>
 
-<!-- Press: grouped by project, newest first. Verified rows were fetched and checked
-     to cover the project; unverified ones (sites blocked automated checks) are TODOs. -->
-<section class="keep">
+<!-- Press: grouped by project, newest first. Links either fetched and checked, or confirmed by Eric (Dec 2026).
+     Phys.org HyperCam link dropped as broken. -->
+<section>
   <h2>Press</h2>
-  <div class="todo">TODO(Eric): unverified links (sites block automated checks), confirm and move into the rows: ElectroRing 2021: Hackster.io (hackster.io/news/rings-of-power-b435021e308b) · AuraRing 2020: UW News via Newswise · Haptic Revolver 2018: Gizmodo · PupilScreen 2017: GeekWire · HyperCam 2015: GeekWire, Phys.org</div>
   <div class="tight">
-    <div class="row"><div class="when">2020</div><div class="what">AuraRing<span class="loc">. <a href="https://newatlas.com/wearables/auraring-finger-tracking-ring/">New Atlas</a>, <a href="https://www.slashgear.com/auraring-wearable-tech-can-track-precise-finger-location-18610090/">SlashGear</a>, <a href="https://www.asme.org/topics-resources/content/adding-super-powers-to-wearable-smart-devices">ASME</a></span></div></div>
-    <div class="row"><div class="when">2018</div><div class="what">Haptic Revolver<span class="loc">. <a href="https://www.microsoft.com/en-us/research/blog/touching-virtual-microsoft-research-making-virtual-reality-tangible/">Microsoft Research Blog</a></span></div></div>
-    <div class="row"><div class="when">2017</div><div class="what">PupilScreen<span class="loc">. <a href="https://www.engadget.com/2017-09-06-smartphones-someday-assess-brain-injuries.html">Engadget</a></span></div></div>
+    <div class="row"><div class="when">2021</div><div class="what">ElectroRing<span class="loc">. <a href="https://www.hackster.io/news/rings-of-power-b435021e308b">Hackster.io</a></span></div></div>
+    <div class="row"><div class="when">2020</div><div class="what">AuraRing<span class="loc">. <a href="https://www.newswise.com/articles/the-one-ring-to-track-your-finger-s-location/">UW News</a>, <a href="https://newatlas.com/wearables/auraring-finger-tracking-ring/">New Atlas</a>, <a href="https://www.slashgear.com/auraring-wearable-tech-can-track-precise-finger-location-18610090/">SlashGear</a>, <a href="https://www.asme.org/topics-resources/content/adding-super-powers-to-wearable-smart-devices">ASME</a></span></div></div>
+    <div class="row"><div class="when">2018</div><div class="what">Haptic Revolver<span class="loc">. <a href="https://www.microsoft.com/en-us/research/blog/touching-virtual-microsoft-research-making-virtual-reality-tangible/">Microsoft Research Blog</a>, <a href="https://gizmodo.com/microsoft-wants-you-to-touch-the-vr-world-with-a-giant-1823696775">Gizmodo</a></span></div></div>
+    <div class="row"><div class="when">2017</div><div class="what">PupilScreen<span class="loc">. <a href="https://www.geekwire.com/2017/univ-washington-researchers-developing-smartphone-app-can-detect-concussions/">GeekWire</a>, <a href="https://www.engadget.com/2017-09-06-smartphones-someday-assess-brain-injuries.html">Engadget</a></span></div></div>
     <div class="row"><div class="when">2016</div><div class="what">SpiroCall<span class="loc">. <a href="https://www.washington.edu/news/2016/05/02/new-health-sensing-tool-measures-lung-function-over-a-phone-call-from-anywhere-in-the-world/">UW News</a>, <a href="https://www.medicalnewstoday.com/articles/310068/">Medical News Today</a></span></div></div>
+    <div class="row"><div class="when">2015</div><div class="what">HyperCam<span class="loc">. <a href="https://www.geekwire.com/2015/see-through-snapshots-microsoft-and-uw-tech-takes-pictures-that-are-more-than-skin-deep/">GeekWire</a></span></div></div>
   </div>
 </section>
 
