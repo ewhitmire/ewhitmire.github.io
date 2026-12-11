@@ -1,0 +1,854 @@
+<!doctype html>
+<!--
+  Source for pdfs/whitmire_cv_web.pdf. See cv/README.md for how to rebuild.
+
+  Conventions
+  - Anything wrapped in class="todo" is a note for Eric. It is highlighted in
+    draft builds (node cv/build.js --draft) and hidden in final builds.
+    Every TODO starts with "TODO(Eric):" so `grep -n "TODO(Eric)" cv/cv.html`
+    lists them all.
+  - Eric's name in author lists is wrapped in <b class="me">.
+  - "*" after a name marks equal contribution, as printed on the paper.
+  - Publications are one list, newest first, unnumbered. The date column shows
+    the year on the first entry of each year only (leave it empty on the rest).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eric Whitmire · Curriculum Vitae</title>
+<style>
+  /* Bundled Lato 2.015 (cv/fonts, SIL OFL 1.1) so the PDF renders the same on any machine. */
+  @font-face { font-family: "CV Lato"; font-weight: 400; font-style: normal; src: url("fonts/Lato-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "CV Lato"; font-weight: 700; font-style: normal; src: url("fonts/Lato-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "CV Lato"; font-weight: 400; font-style: italic; src: url("fonts/Lato-Italic.ttf") format("truetype"); }
+  /*
+    Type system
+    - One family (Lato), two weights: 400 text, 700 titles and section labels.
+    - Sizes: 9.6pt text, 8.6pt small (footnotes), 11pt section labels and role, 28pt name.
+    - Colour: near-black text and greys only; red is reserved for awards.
+    - Vertical rhythm: 5pt between entries, 12pt between sections.
+  */
+  @page { size: Letter; margin: 0.62in 0.7in 0.7in 0.7in; }
+  :root {
+    --text: #16181d;
+    --muted: #5d6470;
+    --faint: #8a909a;
+    --accent: #16181d;
+    --rule: #dcdfe4;
+    --award: #b42318;
+    --date-col: 1.02in;
+    --gutter: 14pt;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "CV Lato", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    color: var(--text);
+    background: #fff;
+    font-kerning: normal;
+    /* Lato joins "ti"/"tt" in its standard ligatures; they look fussy at text sizes. */
+    font-variant-ligatures: no-common-ligatures;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  /* Avoid one-word last lines everywhere. */
+  p, .title, .sub, .desc, .authors, .venue, .what { text-wrap: pretty; }
+
+  /* Header */
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+           padding-bottom: 9pt; margin-bottom: 11pt; border-bottom: 0.75pt solid var(--text); }
+  header h1 { white-space: nowrap; font-size: 28pt; font-weight: 400; margin: 0;
+              text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; }
+  header .role { font-size: 11pt; color: var(--muted); margin-top: 5pt; letter-spacing: -0.003em; }
+  header .contact { text-align: right; font-size: 9.8pt; line-height: 1.55; color: var(--muted); }
+
+  .summary p { margin: 0 0 5pt 0; }
+  .summary p.lede { font-weight: 700; color: var(--text); }
+
+  /* Sections */
+  section { margin-top: 12pt; }
+  section.keep { break-inside: avoid; }  /* short sections never split across pages */
+  h2 {
+    font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent); margin: 0 0 7pt 0; padding-bottom: 3.5pt;
+    border-bottom: 0.5pt solid var(--rule);
+    break-after: avoid;
+  }
+  h3 { font-size: 9.8pt; font-weight: 400; margin: 10pt 0 5pt 0; color: var(--muted);
+       break-after: avoid; }
+
+  /* Two-column rows: label/date on the left, content on the right */
+  .row, .pub { display: grid; grid-template-columns: var(--date-col) 1fr; column-gap: var(--gutter);
+               margin-bottom: 5pt; break-inside: avoid; }
+  .when { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .row .what .title { font-weight: 700; }
+  .pub .title { font-weight: 400; color: var(--text); }
+  .pub .authors { color: var(--muted); }
+  .loc { font-weight: 400; color: var(--muted); }
+  .yrs { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 0.35em; }
+  .row .what .desc { color: var(--muted); }
+  .tight .row { margin-bottom: 1.5pt; }
+
+  /* Publications */
+  .pub .when { color: var(--muted); }
+  /* Authors and venue share a line, citation style: "A, B, C. Venue 2024".
+     The venue never breaks internally; if it doesn't fit it moves down whole. */
+  .pub .authors, .pub .venue { display: inline; }
+  .pub .authors::after { content: "."; }
+  .pub .venue { color: var(--muted); white-space: nowrap; }
+  .me { font-weight: 700; color: var(--text); }
+  .award { color: var(--award); }
+  .award::before { content: "· "; color: var(--faint); font-weight: 400; }
+  .note { color: var(--muted); font-size: 8.6pt; margin: 4pt 0 0 calc(var(--date-col) + var(--gutter)); }
+
+  /* TODOs: hidden in final builds, loud in draft builds */
+  .todo { display: none; }
+  html.draft .todo {
+    display: inline; background: #fef08a; color: #7c2d12; font-weight: 700;
+    font-style: normal; font-size: 8.6pt; padding: 0 3pt; border-radius: 2pt;
+    outline: 1px dashed #ca8a04;
+  }
+  html.draft div.todo, html.draft section.todo, html.draft p.todo { display: block; margin: 3pt 0; }
+  html.draft .when .todo { display: block; text-align: left; margin: 2pt 0; }
+  html.draft section.todo-section { display: block; }
+  section.todo-section { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Eric Whitmire</h1>
+    <div class="role">Director of Research Science, Robotics · Meta</div>
+  </div>
+  <div class="contact">
+    <a href="https://www.ericwhitmire.com">ericwhitmire.com</a><br>
+    <a href="mailto:ewhitmire@meta.com">ewhitmire@meta.com</a><br>
+    <a href="mailto:emwhitmire@gmail.com">emwhitmire@gmail.com</a>
+  </div>
+</header>
+
+<div class="summary">
+  <!-- Rewritten Dec 2026 for the Director role (Eric's direction: robotic dexterous manipulation,
+       real2sim2real and RL toward superhuman dexterity; "a builder at heart"). -->
+  <p class="lede">Director of Research Science for Robotics at Meta, leading work on robotic dexterous manipulation through real-to-sim-to-real transfer and reinforcement learning, with the goal of superhuman dexterity. A builder at heart.</p>
+  <p>My early work centered on wearable devices for augmented reality and smart glasses: wristbands, rings, and gloves that capture real-world human activity through novel sensing modalities, spanning hardware, embedded software, signal processing, and machine learning. I have since carried this systems-oriented approach into robotics, translating human dexterity and activity into representations and policies through sensing, modeling, and simulation. Today I set technical direction and lead cross-functional research teams while staying close to system design and implementation.</p>
+</div>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="row">
+    <div class="when">2019–Present</div>
+    <div class="what">
+      <div class="title">Meta Reality Labs</div>
+      <!-- Same organisation throughout (formerly Facebook Reality Labs); one entry under its current name. -->
+      <div class="sub">Director of Research Science, Robotics <span class="yrs">2026–Present</span></div>
+      <div class="sub">Research Scientist; research tech lead <span class="yrs">2019–2026</span></div>
+      <div class="desc">Robotic dexterous manipulation: real-to-sim-to-real transfer and reinforcement learning, aiming for superhuman dexterity. Earlier, wearable sensing for augmented reality and smart glasses (rings, wristbands).</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">2014–2019</div>
+    <div class="what">
+      <div class="title">Ubiquitous Computing Laboratory, University of Washington</div>
+      <div class="sub">Graduate Researcher (Advisor: Shwetak Patel)</div>
+      <div class="desc">Wearable, on-body sensing for virtual and augmented reality</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2018</div>
+    <div class="what">
+      <div class="title">NVIDIA Research, New Experiences Group<span class="loc">, Santa Clara, CA</span></div>
+      <div class="sub">Research Intern (Advisors: Kaan Akşit, Michael Stengel)</div>
+      <div class="desc">Nontraditional sensing techniques for on-body tracking</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Spring 2018</div>
+    <div class="what">
+      <div class="title">Facebook Reality Labs<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Contract Researcher (Advisor: Hrvoje Benko)</div>
+      <div class="desc">Input devices for augmented reality</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2017</div>
+    <div class="what">
+      <div class="title">Microsoft Research, Perception and Interaction Group<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Research Intern (Advisors: Hrvoje Benko, Christian Holz, Eyal Ofek, Mike Sinclair)</div>
+      <div class="desc">Developed a handheld VR controller with haptic feedback</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2016</div>
+    <div class="what">
+      <div class="title">Oculus Research<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Research Intern (Advisors: Laura Trutoiu, Kenrick Kin)</div>
+      <div class="desc">Explored alternative input techniques for augmented reality applications</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2015</div>
+    <div class="what">
+      <div class="title">Oculus Research<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Research Intern (Advisors: Laura Trutoiu, Rob Cavin)</div>
+      <div class="desc">Developed a high-accuracy scleral coil eye tracking attachment for virtual reality displays</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">2012–2014</div>
+    <div class="what">
+      <div class="title">Integrated Bionic Microsystems Laboratory, North Carolina State University</div>
+      <div class="sub">Undergraduate Researcher (Advisor: Alper Bozkurt)</div>
+      <div class="desc">Automation platform using image processing and wireless communication to electrically stimulate and steer insects for search and rescue applications; insect-mounted microphone array for sound localization</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2013</div>
+    <div class="what">
+      <div class="title">Microsoft, Xbox One / Kinect Speech Platform Team<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Software Development Intern (Supervisor: Jonathan Campbell)</div>
+      <div class="desc">Designed and implemented new API for multimodal Kinect interactions</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2012</div>
+    <div class="what">
+      <div class="title">Microsoft, Internet Explorer Web Programming Team<span class="loc">, Redmond, WA</span></div>
+      <div class="sub">Software Development Intern (Supervisor: Harley Rosnow)</div>
+      <div class="desc">Designed and implemented HTML5 Dataset feature that shipped in IE 11</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">Summer 2011</div>
+    <div class="what">
+      <div class="title">IBM, IBM Systems Director Installation Team<span class="loc">, Research Triangle Park, NC</span></div>
+      <div class="sub">Software Development Intern (Supervisor: David Cole)</div>
+      <div class="desc">Developed a cross-platform Python validation utility for IBM Systems Director</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">2010–2012</div>
+    <div class="what">
+      <div class="title">RiboLab, North Carolina State University</div>
+      <div class="sub">Undergraduate Researcher (Advisor: Donald Bitzer)</div>
+      <div class="desc">Optimization algorithms to test and improve a computational model for protein translation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Education</h2>
+
+  <div class="row">
+    <div class="when">2014–2019</div>
+    <div class="what">
+      <div class="title">University of Washington<span class="loc">, Seattle, WA</span></div>
+      <div class="sub">PhD in Computer Science &amp; Engineering, Paul G. Allen School</div>
+      <div class="sub">Dissertation: <i>Input Devices for the Next Generation of Computing Platforms</i></div>
+      <div class="sub">Advisor: Shwetak Patel</div>
+      <div class="sub">National Defense Science and Engineering Graduate (NDSEG) Fellow</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">2010–2014</div>
+    <div class="what">
+      <div class="title">North Carolina State University<span class="loc">, Raleigh, NC</span></div>
+      <div class="sub">BS in Computer Science; BS in Biomedical Engineering; Minor in Cognitive Science</div>
+      <div class="sub">Park Scholarship Recipient</div>
+      <div class="sub">GPA: 4.00 / 4.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Honors, Grants, and Awards</h2>
+  <!-- Award names checked Dec 2026: chi2018.acm.org and chi2016.acm.org "Best of CHI" pages (Honorable Mentions);
+       HyperCam per ubicomplab.cs.washington.edu/awards (UbiComp '15, Honorable Mention Award). -->
+
+  <div class="tight">
+    <div class="row"><div class="when">2025</div><div class="what">Best Paper Award at MobileHCI 2025 for Contextra</div></div>
+    <!-- Contextra Best Paper: confirmed on first author's page, ndevrio.com (MobileHCI '25, "Best Paper Award"). -->
+    <div class="row"><div class="when">2018</div><div class="what">Honorable Mention Award at CHI 2018 for Haptic Revolver</div></div>
+    <div class="row"><div class="when"></div><div class="what">UW Reality Lab Grant Awardee</div></div>
+    <div class="row"><div class="when"></div><div class="what">IEEE VR Best Doctoral Consortium Award</div></div>
+    <div class="row"><div class="when">2017</div><div class="what">Adobe Research Fellowship</div></div>
+    <div class="row"><div class="when"></div><div class="what">Snap Research Fellowship Semi-Finalist</div></div>
+    <div class="row"><div class="when"></div><div class="what">Runner-Up Research Prize from Madrona Ventures for IDCam project</div></div>
+    <div class="row"><div class="when">2016</div><div class="what">Best Paper Award at ISWC 2016 for EyeContact</div></div>
+    <div class="row"><div class="when"></div><div class="what">Honorable Mention Award at CHI 2016 for SpiroCall</div></div>
+    <div class="row"><div class="when">2015</div><div class="what">Runner-Up Research Prize from Madrona Ventures for HyperCam Poster</div></div>
+    <div class="row"><div class="when"></div><div class="what">Honorable Mention Award at UbiComp 2015 for HyperCam</div></div>
+    <div class="row"><div class="when">2014</div><div class="what">National Defense Science and Engineering Graduate (NDSEG) Fellowship</div></div>
+    <div class="row"><div class="when"></div><div class="what">National Science Foundation GRFP Honorable Mention</div></div>
+    <div class="row"><div class="when"></div><div class="what">Best Student Poster Award at GOMACTech 2014</div></div>
+    <div class="row"><div class="when">2013</div><div class="what">Barry M. Goldwater Scholarship</div></div>
+    <div class="row"><div class="when"></div><div class="what">Best Poster Award at NCSU Undergraduate Research Symposium</div></div>
+    <div class="row"><div class="when"></div><div class="what">1st Place at NCSU Student Programming Competition</div></div>
+    <div class="row"><div class="when">2012</div><div class="what">NCSU Undergraduate Research Grant</div></div>
+    <div class="row"><div class="when">2011</div><div class="what">Donald Bitzer Creativity Award</div></div>
+    <div class="row"><div class="when">2010</div><div class="what">Park Scholarship (4-year award for scholarship, service, leadership, and character)</div></div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Publications</h2>
+  <!-- Preprints verified via the arXiv API (Dec 2026). Google Scholar could not be fetched directly. -->
+
+  <div class="pub">
+    <!-- source: arXiv:2611.26883 -->
+    <div class="when">2026</div>
+    <div>
+      <div class="title">TouchBench: Can Vision-Language Models Feel Invisible Physical Properties?</div>
+      <div class="authors">Ziyao Zeng, Ziyi Kou, Chuan Qin, Mia Huang, Roger Boldu, Zhiwen Fan, Daniel Rakita, <b class="me">Eric Whitmire</b>, Li Guan</div>
+      <div class="venue">arXiv preprint 2611.26883, 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <!-- source: arXiv:2610.39076 (first page: 14 equal first authors, Eric among them) -->
+    <div class="when"></div>
+    <div>
+      <div class="title">Tactus: Tactile &amp; Pose Sensing Glove for Natural Dexterity Data Collection</div>
+      <div class="authors">Li Guan*, Rachael Granberry*, Sahar Aseeri*, Sahar Rostami*, Taylor Niehues*, Sai Dhanoosh Marri*, Mia Huang*, Dingtian Zhang*, Ziyi Kou*, Jason Pursel*, <b class="me">Eric Whitmire</b>*, et al. (104 authors; 14 equal first authors)</div>
+      <div class="venue">arXiv preprint 2610.39076, 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <!-- source: arXiv:2610.12440 -->
+    <div class="when"></div>
+    <div>
+      <div class="title">Generative Neural Retargeting for Human-to-Robot Dexterous Manipulation</div>
+      <div class="authors">Dechen Gao, Yue Yang, Ben Abbatematteo, Nathan Godwin, Pengcheng Wang, Roger Boldu, Steven Man, Zhiyang Dou, Chuan Qin, Sho Nakagome, <b class="me">Eric Whitmire</b></div>
+      <div class="venue">arXiv preprint 2610.12440, 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">EgoMAN: Interaction-Structured Reasoning for Egocentric 3D Hand Trajectory Prediction</div>
+      <div class="authors">Mingfei Chen, Yifan Wang, Zhengqin Li, Homanga Bharadhwaj, Yujin Chen, Chuan Qin, Ziyi Kou, Yuan Tian, <b class="me">Eric Whitmire</b>, Rajinder Sodhi, Hrvoje Benko, Eli Shlizerman, Yue Liu</div>
+      <div class="venue">ECCV 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <!-- source: arXiv:2604.13492 -->
+    <div class="when"></div>
+    <div>
+      <div class="title">RadarSplat-RIO: Indoor Radar-Inertial Odometry with Gaussian Splatting-Based Radar Bundle Adjustment</div>
+      <div class="authors">Pou-Chun Kung, Yuan Tian, Zhengqin Li, Yue Liu, <b class="me">Eric Whitmire</b>, Wolf Kienzle, Hrvoje Benko</div>
+      <div class="venue">arXiv preprint 2604.13492, 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">ElectroRing 2.0: Precise Micro-Interaction Sensing for High-Bandwidth Wearable Input</div>
+      <div class="authors">Roger Boldu, Andre Levi, <b class="me">Eric Whitmire</b>, Wolf Kienzle, Hrvoje Benko</div>
+      <div class="venue">CHI 2026 Extended Abstracts</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <!-- source: arXiv:2602.15011 -->
+    <div class="when"></div>
+    <div>
+      <div class="title">TouchFusion: Multimodal Wristband Sensing for Ubiquitous Touch Interactions</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Evan Strasnick, Roger Boldu, Raj Sodhi, Nathan Godwin, Shiu Ng, Andre Levi, Amy Karlson, Ran Tan, Josef Faller, Emrah Adamey, Hanchuan Li, Wolf Kienzle, Hrvoje Benko</div>
+      <div class="venue">arXiv preprint 2602.15011, 2026</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2025</div>
+    <div>
+      <div class="title">Contextra: Detecting Object Grasps With Low-Power Cameras and Sensor Fusion On the Wrist</div>
+      <div class="authors">Nathan DeVrio, Roger Boldu, <b class="me">Eric Whitmire</b>, Wolf Kienzle</div>
+      <div class="venue">PACM HCI (MobileHCI), Vol. 9, Issue 5, 2025 <span class="award">Best Paper Award</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2024</div>
+    <div>
+      <div class="title">picoRing: battery-free rings for subtle thumb-to-index input</div>
+      <div class="authors">Ryo Takahashi, <b class="me">Eric Whitmire</b>, Roger Boldu, Shiu Ng, Wolf Kienzle, Hrvoje Benko</div>
+      <div class="venue">UIST 2024</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">SoundScroll: Robust Finger Slide Detection Using Friction Sound and Wrist-Worn Microphones</div>
+      <div class="authors">Daehwa Kim, <b class="me">Eric Whitmire</b>, Roger Boldu, Wolf Kienzle, Hrvoje Benko</div>
+      <div class="venue">ISWC 2024</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2023</div>
+    <div>
+      <div class="title">OptiRing: Low-Resolution Optical Sensing for Subtle Thumb-to-Index Input</div>
+      <div class="authors">Anandghan Waghmare, Roger Boldu, <b class="me">Eric Whitmire</b>, Wolf Kienzle</div>
+      <div class="venue">SUI 2023</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2022</div>
+    <div>
+      <div class="title">ActivityPoser: Activity driven Full-Body Pose Estimation from Sparse IMU Configurations</div>
+      <div class="authors">Karan Ahuja, <b class="me">Eric Whitmire</b>, Joseph Greer, Wolf Kienzle</div>
+      <div class="venue">SUI 2022</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2021</div>
+    <div>
+      <div class="title">RotoWrist: Continuous Infrared Wrist Angle Tracking using a Wristband</div>
+      <div class="authors">Farshid Salemi Parizi, Wolf Kienzle, <b class="me">Eric Whitmire</b>, Aakar Gupta, Hrvoje Benko</div>
+      <div class="venue">VRST 2021</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">ElectroRing: Subtle Pinch and Touch Detection with a Ring</div>
+      <div class="authors">Wolf Kienzle*, <b class="me">Eric Whitmire</b>*, Chris Rittaler, Hrvoje Benko</div>
+      <div class="venue">CHI 2021</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2020</div>
+    <div>
+      <div class="title">Optical Gaze Tracking with Spatially-Sparse Single-Pixel Detectors</div>
+      <div class="authors">Richard Li, <b class="me">Eric Whitmire</b>, Michael Stengel, Ben Boudaoud, Jan Kautz, David Luebke, Shwetak Patel, Kaan Akşit</div>
+      <div class="venue">IEEE ISMAR 2020</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2019</div>
+    <div>
+      <div class="title">AuraRing: Precise Electromagnetic Finger Tracking</div>
+      <div class="authors">Farshid Salemi Parizi*, <b class="me">Eric Whitmire</b>*, Shwetak Patel</div>
+      <div class="venue">IMWUT (UbiComp), Vol. 3, Issue 4, 2019</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Aura: Inside-out Electromagnetic Controller Tracking</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>*, Farshid Salemi Parizi*, Shwetak Patel</div>
+      <div class="venue">MobiSys 2019</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">IDCam: Precise Item Identification for AR Enhanced Object Interactions</div>
+      <div class="authors">Hanchuan Li, <b class="me">Eric Whitmire</b>, Alex Mariakakis, Victor Chan, Alanson P. Sample, Shwetak Patel</div>
+      <div class="venue">IEEE RFID 2019</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2018</div>
+    <div>
+      <div class="title">CapHarvester: A Stick-on Capacitive Energy Harvester Using Stray Electric Field from AC Power Lines</div>
+      <div class="authors">Manoj Gulati, Farshid Salemi Parizi, <b class="me">Eric Whitmire</b>, Sidhant Gupta, Shobha Sundar Ram, Amarjeet Singh, Shwetak Patel</div>
+      <div class="venue">IMWUT (UbiComp), 2018</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Haptic Revolver: Touch, Shear, Texture, and Shape Rendering on a Reconfigurable Virtual Reality Controller</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Hrvoje Benko, Christian Holz, Eyal Ofek, Mike Sinclair</div>
+      <div class="venue">CHI 2018 <span class="award">Honorable Mention Award</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2017</div>
+    <div>
+      <div class="title">Carpacio: Repurposing Capacitive Sensors to Distinguish Driver and Passenger Touches on In-Vehicle Screens</div>
+      <div class="authors">Edward Wang, Jake Garrison, <b class="me">Eric Whitmire</b>, Mayank Goel, Shwetak Patel</div>
+      <div class="venue">UIST 2017</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">DigiTouch: Reconfigurable Thumb-to-Finger Input and Text Entry on Head-mounted Displays</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Mohit Jain, Divye Jain, Gregory Nelson, Ravi Karkar, Shwetak Patel, Mayank Goel</div>
+      <div class="venue">IMWUT (UbiComp), 2017</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">PupilScreen: Using Smartphones to Assess Traumatic Brain Injury</div>
+      <div class="authors">Alex Mariakakis, Jacob Baudin, <b class="me">Eric Whitmire</b>, Vardhman Mehta, Megan A. Banks, Anthony Law, Lynn McGrath, Shwetak Patel</div>
+      <div class="venue">IMWUT (UbiComp), 2017</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Automatic Characterization of User Errors in Spirometry</div>
+      <div class="authors">Andrew Luo, <b class="me">Eric Whitmire</b>, James W. Stout, Drew Martenson, Shwetak Patel</div>
+      <div class="venue">IEEE EMBC 2017</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2016</div>
+    <div>
+      <div class="title">EyeContact: Scleral Coil Eye Tracking for Virtual Reality</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Laura Trutoiu, Robert Cavin, David Perek, Brian Scally, James O. Phillips, Shwetak Patel</div>
+      <div class="venue">ISWC 2016 (Acceptance Rate: 22%) <span class="award">Best Paper Award (Top Paper)</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Sound Localization Sensors for Search and Rescue Biobots</div>
+      <div class="authors">Tahmid Latif, <b class="me">Eric Whitmire</b>, Tristan Novak, Alper Bozkurt</div>
+      <div class="venue">IEEE Sensors Journal, Vol. 16, Issue 10, 2016</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">SpiroCall: Measuring Lung Function over a Phone Call</div>
+      <div class="authors">Mayank Goel, Elliot Saba, Maia Stiber, <b class="me">Eric Whitmire</b>, Josh Fromm, Eric Larson, Gaetano Borriello, Shwetak Patel</div>
+      <div class="venue">CHI 2016 (Acceptance Rate: 23%) <span class="award">Honorable Mention Award</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2015</div>
+    <div>
+      <div class="title">HyperCam: Hyperspectral Imaging for Ubiquitous Computing Applications</div>
+      <div class="authors">Mayank Goel, <b class="me">Eric Whitmire</b>, Alex Mariakakis, Scott Saponas, Neel Joshi, Dan Morris, Brian Guenter, Marcel Gavriliu, Gaetano Borriello, Shwetak Patel</div>
+      <div class="venue">UbiComp 2015 (Acceptance Rate: 22%) <span class="award">Honorable Mention Award</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2014</div>
+    <div>
+      <div class="title">Acoustic Sensors for Biobotic Search and Rescue</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Tahmid Latif, Alper Bozkurt</div>
+      <div class="venue">IEEE Sensors 2014</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Microfabricated Impedance Sensors for Concurrent Tactile, Biopotential, and Wetness Detection</div>
+      <div class="authors">Feiyan Lin, Michael McKnight, James Dieffenderfer, <b class="me">Eric Whitmire</b>, Tushar Ghosh, Alper Bozkurt</div>
+      <div class="venue">IEEE Sensors 2014</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Solar Powered Wrist Worn Acquisition System for Continuous Photoplethysmogram Monitoring</div>
+      <div class="authors">James P. Dieffenderfer, Eric Beppler, Tristan Novak, <b class="me">Eric Whitmire</b>, Rochana Jayakumar, Clive Randall, Weiguo Qu, Ramakrishnan Rajagopalan, Alper Bozkurt</div>
+      <div class="venue">IEEE EMBC 2014</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Toward Fenceless Boundaries for Solar Powered Insect Biobots</div>
+      <div class="authors">Tahmid Latif, <b class="me">Eric Whitmire</b>, Tristan Novak, Alper Bozkurt</div>
+      <div class="venue">IEEE EMBC 2014</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Cyber-physical Network of Terrestrial Insect Biobots</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Tahmid Latif, Alper Bozkurt</div>
+      <div class="venue">GOMACTech 2014 <span class="award">Best Poster Award (Top student poster)</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2013</div>
+    <div>
+      <div class="title">Kinect-based System for Automated Control of Terrestrial Insect Biobots</div>
+      <div class="authors"><b class="me">Eric Whitmire</b>, Tahmid Latif, Alper Bozkurt</div>
+      <div class="venue">IEEE EMBC 2013</div>
+    </div>
+  </div>
+
+  <p class="note">* Equal contribution</p>
+</section>
+
+<section class="keep">
+  <h2>Invited Talks</h2>
+  <div class="row">
+    <div class="when">2023</div>
+    <div class="what">
+      <div class="title">SIGGRAPH 2023 Frontiers Workshop</div>
+      <div class="desc">XR and AI: Opportunities and Challenges (presenter)</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2016</div>
+    <div class="what">
+      <div class="title">UW Computer Science &amp; Engineering Industrial Affiliates</div>
+      <div class="desc">EyeContact: Scleral Coil Eye Tracking for Virtual Reality</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2013</div>
+    <div class="what">
+      <div class="title">UNC and NCSU Annual BME Research Retreat</div>
+      <div class="desc">Kinect-based system for automated control of terrestrial insect biobots</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Patents</h2>
+  <!-- Granted US patents, newest first; year = grant year. Verified on patents.google.com. -->
+  <!-- Deliberately not listed (Eric agreed, Dec 2026): US 2024/0361845 (optical ring) is Abandoned per Google Patents;
+       US 2025/0370548 is a continuation of granted US 12,468,393 with the same title. -->
+
+  <div class="pub">
+    <!-- US 2025/0306630 A1: status Pending on patents.google.com; claims a provisional application. -->
+    <div class="when">Pending</div>
+    <div>
+      <div class="title">Detecting object grasps with low-power cameras and sensor fusion on the wrist</div>
+      <div class="venue">US 2025/0306630 A1 · Meta · application pending</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2025</div>
+    <div>
+      <div class="title">Systems for detecting gestures performed within activation-threshold distances of artificial-reality objects to cause operations at physical electronic devices</div>
+      <div class="venue">US 12,498,792 B2 · Meta</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Systems for detecting in-air and surface gestures available for use in an artificial-reality environment using sensors at a wrist-wearable device</div>
+      <div class="venue">US 12,468,393 B2 · Meta</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2022</div>
+    <div>
+      <div class="title">Systems and methods for electric discharge-based sensing via wearables donned by users of artificial reality systems</div>
+      <div class="venue">US 11,531,389 B1 · Meta</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Driver gaze tracking system for use in vehicles</div>
+      <div class="venue">US 11,506,888 B2 · NVIDIA</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2020</div>
+    <div>
+      <div class="title">Gaze tracking system for use in head mounted displays</div>
+      <div class="venue">US 10,838,492 B1 · NVIDIA</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Subvocalized speech recognition</div>
+      <div class="venue">US 10,665,243 B1 · Facebook Technologies</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when"></div>
+    <div>
+      <div class="title">Controller with haptic feedback</div>
+      <div class="venue">US 10,617,942 B2 · Microsoft</div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="when">2019</div>
+    <div>
+      <div class="title">Scleral coil eye tracking system</div>
+      <div class="venue">US 10,426,338 B2 · Facebook Technologies</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================================================================== -->
+
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Advising and Mentoring</h2>
+  <div class="row">
+    <div class="when">2019–Present</div>
+    <div class="what">
+      <span class="title">Meta Reality Labs</span><span class="loc">. Interns and mentees: Karan Ahuja, Roger Boldu, Samarth Chopra, Nathan DeVrio, Daehwa Kim, Zixiong Su, Ryo Takahashi, Anandghan Waghmare</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Fall 2016 – Spring 2018</div>
+    <div class="what">
+      <div class="title">Divye Jain, UW undergraduate in Computer Science &amp; Engineering</div>
+      <div class="desc">Designing HoloLens framework for text entry experimentation</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Spring 2017</div>
+    <div class="what">
+      <div class="title">Dawn Liang, UW undergraduate in Electrical Engineering</div>
+      <div class="desc">Simulated and prototyped magnetic resonance coils</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Winter 2016 – Spring 2017</div>
+    <div class="what">
+      <div class="title">Michael Yi, UW undergraduate in Computer Science &amp; Engineering</div>
+      <div class="desc">Designed teleportation strategies using an eye tracking HMD</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">Spring 2016 – Winter 2016</div>
+    <div class="what">
+      <div class="title">Andrew Luo, UW undergraduate in Computer Science &amp; Engineering</div>
+      <div class="desc">Developed automated analysis for quality control of spirometry efforts</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Teaching Experience</h2>
+  <div class="tight">
+    <div class="row"><div class="when">Spring 2018</div><div class="what">Teaching Assistant for UW EE 590 A: Ubiquitous Computing</div></div>
+    <div class="row"><div class="when">Winter 2018</div><div class="what">Designed and led Virtual and Augmented Reality Research Seminar</div></div>
+    <div class="row"><div class="when">Winter 2018</div><div class="what">Teaching Assistant for UW HCID 520: User Interface Software + Technology</div></div>
+    <div class="row"><div class="when">Spring 2015</div><div class="what">Guest lecturer in UW CSE 590P: Advanced Topics in Ubiquitous Computing<div class="desc">Designing an Enclosure using AutoDesk Inventor</div></div></div>
+    <div class="row"><div class="when">Spring 2015</div><div class="what">Tutor for UW CSE 312: Foundations of Computing II</div></div>
+    <div class="row"><div class="when">Fall 2014</div><div class="what">Tutor for UW CSE 312: Foundations of Computing II</div></div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section>
+  <h2>Service and Outreach</h2>
+  <!-- Reviewer: venues only. Pre-2019 from the 2019 CV; since 2019 CHI, UIST, IMWUT, IEEE VR (Ori, from Gmail). -->
+  <div class="tight">
+    <div class="row"><div class="when">2026</div><div class="what">Paper Committee, CVPR 2026 Workshop “Sense of Space: Multi-Sensory Modeling for Embodied Intelligence”</div></div>
+    <div class="row"><div class="when">2025</div><div class="what">Demos Chair, UIST 2025</div></div>
+    <div class="row"><div class="when">2024</div><div class="what">Demos Chair, UIST 2024</div></div>
+    <div class="row"><div class="when">2023</div><div class="what">Program Committee, UIST 2023</div></div>
+    <div class="row"><div class="when">2022</div><div class="what">Program Committee, UIST 2022</div></div>
+    <div class="row"><div class="when"></div><div class="what">Associate Chair, CHI 2022 (Building Devices: Hardware, Materials, and Fabrication)</div></div>
+    <div class="row"><div class="when">2021</div><div class="what">Associate Chair, CHI 2021 (Interaction Techniques, Devices, and Modalities)</div></div>
+  </div>
+  <div class="row">
+    <div class="when">Reviewer</div>
+    <div class="what">CHI, UIST, UbiComp/IMWUT, IEEE VR, ISS, IJHCI, ACM SAP, IEEE Transactions on Sensors, EMBC</div>
+  </div>
+  <div class="row">
+    <div class="when">Volunteer</div>
+    <div class="what">UbiComp (2014), IEEE VR (2018), SIGGRAPH (2018)</div>
+  </div>
+  <div class="row">
+    <div class="when">2015–2017</div>
+    <div class="what">
+      <div class="title">FIRST Tech Challenge High School Mentor</div>
+      <div class="desc">Coached a team of high school students in designing, building, and programming a robot</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2010–2014</div>
+    <div class="what">
+      <div class="title">Service Raleigh Committee Head</div>
+      <div class="desc">Helped plan annual service event with 2000 volunteers in the Raleigh, NC area</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2010–2014</div>
+    <div class="what">
+      <div class="title">Mentor for Students in Programming Robotics and Computer Science</div>
+      <div class="desc">Developed and led weekend workshops and hands-on learning activities for middle school students</div>
+    </div>
+  </div>
+</section>
+
+<!-- Press: grouped by project, newest first. Links either fetched and checked, or confirmed by Eric (Dec 2026).
+     Phys.org HyperCam link dropped as broken. -->
+<section>
+  <h2>Press</h2>
+  <div class="tight">
+    <div class="row"><div class="when">2021</div><div class="what">ElectroRing<span class="loc">. <a href="https://www.hackster.io/news/rings-of-power-b435021e308b">Hackster.io</a></span></div></div>
+    <div class="row"><div class="when">2020</div><div class="what">AuraRing<span class="loc">. <a href="https://www.newswise.com/articles/the-one-ring-to-track-your-finger-s-location/">UW News</a>, <a href="https://newatlas.com/wearables/auraring-finger-tracking-ring/">New Atlas</a>, <a href="https://www.slashgear.com/auraring-wearable-tech-can-track-precise-finger-location-18610090/">SlashGear</a>, <a href="https://www.asme.org/topics-resources/content/adding-super-powers-to-wearable-smart-devices">ASME</a></span></div></div>
+    <div class="row"><div class="when">2018</div><div class="what">Haptic Revolver<span class="loc">. <a href="https://www.microsoft.com/en-us/research/blog/touching-virtual-microsoft-research-making-virtual-reality-tangible/">Microsoft Research Blog</a>, <a href="https://gizmodo.com/microsoft-wants-you-to-touch-the-vr-world-with-a-giant-1823696775">Gizmodo</a></span></div></div>
+    <div class="row"><div class="when">2017</div><div class="what">PupilScreen<span class="loc">. <a href="https://www.geekwire.com/2017/univ-washington-researchers-developing-smartphone-app-can-detect-concussions/">GeekWire</a>, <a href="https://www.engadget.com/2017-09-06-smartphones-someday-assess-brain-injuries.html">Engadget</a></span></div></div>
+    <div class="row"><div class="when">2016</div><div class="what">SpiroCall<span class="loc">. <a href="https://www.washington.edu/news/2016/05/02/new-health-sensing-tool-measures-lung-function-over-a-phone-call-from-anywhere-in-the-world/">UW News</a>, <a href="https://www.medicalnewstoday.com/articles/310068/">Medical News Today</a></span></div></div>
+    <div class="row"><div class="when">2015</div><div class="what">HyperCam<span class="loc">. <a href="https://www.geekwire.com/2015/see-through-snapshots-microsoft-and-uw-tech-takes-pictures-that-are-more-than-skin-deep/">GeekWire</a></span></div></div>
+  </div>
+</section>
+
+
+</body>
+</html>

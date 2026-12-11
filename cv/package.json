@@ -1,0 +1,16 @@
+{
+  "name": "whitmire-cv",
+  "private": true,
+  "description": "Builds pdfs/whitmire_cv_web.pdf from cv/cv.html",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "build": "node build.js",
+    "build:draft": "node build.js --draft"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
