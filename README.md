@@ -75,8 +75,6 @@ Edit `_data/members.yml`:
 ```yaml
 - id: newperson
   name: Full Name
-  website: https://their-website.com  # optional
-  status: alumni
 ```
 
 Optional fields (`pdf`, `video`, `award`, `thumbnail`, `doi`) can be omitted or left

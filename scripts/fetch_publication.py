@@ -206,7 +206,6 @@ def generate_markdown(paper, members):
     authors = paper.get("authors", [])
     venue = paper.get("venue", "")
     year = paper.get("year", datetime.now().year)
-    abstract = paper.get("abstract", "")
     pub_date = paper.get("publicationDate")
     external_ids = paper.get("externalIds", {})
     doi = external_ids.get("DOI")
@@ -227,9 +226,6 @@ def generate_markdown(paper, members):
     else:
         conference = str(year)
 
-    # Fetch BibTeX
-    bibtex = fetch_bibtex(doi) if doi else None
-
     # Build markdown
     lines = ["---"]
     lines.append(f"title: '{title}'")
@@ -237,16 +233,8 @@ def generate_markdown(paper, members):
     lines.append(f"conference: '{conference}'")
     lines.append(f"date: {date_str}")
 
-    if abstract:
-        lines.append("abstract: |")
-        # Wrap abstract text
-        for para in abstract.split('\n'):
-            lines.append(f"  {para}")
-
-    if bibtex:
-        lines.append("bibtex: |")
-        for bib_line in bibtex.strip().split('\n'):
-            lines.append(f"  {bib_line}")
+    if doi:
+        lines.append(f"doi: {doi}")
 
     # Placeholder fields (commented out)
     lines.append("#pdf: /pdfs/filename.pdf")

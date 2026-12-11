@@ -56,4 +56,4 @@ The front-matter template is in `README.md`. In addition:
 
 ## Background
 
-`AUDIT.md` is the original site audit (December 2026), with open items listed under "Suggested order of work": SEO tags, favicon, sitemap, `members.yml` and old front-matter cleanup, and unused images and CSS.
+`AUDIT.md` is the original site audit (December 2026), with open items listed under "Suggested order of work": SEO tags, favicon and sitemap.

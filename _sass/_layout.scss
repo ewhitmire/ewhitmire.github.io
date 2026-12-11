@@ -2,20 +2,6 @@
  * Layout
  */
 
-.site-container {
-  max-width: $content-max-width;
-  margin: 0 auto;
-  padding: 0 $container-padding;
-}
-
-.section {
-  padding: $section-padding-y 0;
-
-  @media (max-width: $breakpoint-md) {
-    padding: $section-padding-y-mobile 0;
-  }
-}
-
 .section-title {
   font-size: $h2-size;
   font-weight: $font-weight-semibold;
