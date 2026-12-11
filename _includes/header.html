@@ -1,10 +1,11 @@
 <header class="site-header">
   <nav class="site-nav">
-    <a href="/" class="site-title" id="nav-title">Eric Whitmire</a>
+    {% if page.url == "/" %}{% assign is_home = true %}{% else %}{% assign is_home = false %}{% endif %}
+    <a href="/" class="site-title{% unless is_home %} visible{% endunless %}" id="nav-title">Eric Whitmire</a>
     <ul class="nav-links">
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#publications" class="nav-link">Publications</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="{% unless is_home %}/{% endunless %}#about" class="nav-link">About</a></li>
+      <li><a href="{% unless is_home %}/{% endunless %}#publications" class="nav-link">Publications</a></li>
+      <li><a href="{% unless is_home %}/{% endunless %}#contact" class="nav-link">Contact</a></li>
       <li><a href="/pdfs/whitmire_cv_web.pdf" class="nav-link">CV</a></li>
     </ul>
   </nav>

@@ -1,6 +1,7 @@
 ---
 title: Eric Whitmire
 timezone: UTC
+lang: en_US
 collections:
   publications:
     title: Publications
@@ -13,6 +14,31 @@ github_username: ewhitmire
 linkedin_username: ericwhitmire
 google_scholar_url: https://scholar.google.com/citations?hl=en&user=DcI0h4gAAAAJ
 markdown: kramdown
+
+# SEO: <meta>/Open Graph/JSON-LD tags (jekyll-seo-tag), plus sitemap.xml and
+# robots.txt (jekyll-sitemap). Both plugins are on the GitHub Pages allowlist.
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+author:
+  name: Eric Whitmire
+  url: https://www.ericwhitmire.com
+# Default link-preview image for every page (jekyll-seo-tag reads page.image).
+defaults:
+  - scope:
+      path: ''
+    values:
+      image:
+        path: /images/og-image.jpg
+        width: 1200
+        height: 630
+        alt: Eric Whitmire, Director of Research Science, Robotics at Meta
+social:
+  name: Eric Whitmire
+  links:
+    - https://github.com/ewhitmire
+    - https://www.linkedin.com/in/ericwhitmire
+    - https://scholar.google.com/citations?user=DcI0h4gAAAAJ
 sass:
   load_paths:
   - _sass
