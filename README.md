@@ -92,7 +92,8 @@ empty; empty values are not rendered. `thumbnail` is a path like
 
 ### Updating CV
 
-Replace the file at `pdfs/whitmire_cv_web.pdf`
+The CV is built from `cv/cv.html` into `pdfs/whitmire_cv_web.pdf`; see `cv/README.md`.
+Commit the regenerated PDF together with the source change.
 
 ## File Structure
 
@@ -120,4 +121,4 @@ Replace the file at `pdfs/whitmire_cv_web.pdf`
 
 - Served by GitHub Pages from `master` at https://www.ericwhitmire.com (see `CNAME`).
 - `url` in `_config.yml` must stay the `www` address; it drives canonical and Open Graph URLs.
-- Internal docs (`CHANGELOG.md`, `AUDIT.md`, this README) are excluded from the build via `exclude:` in `_config.yml`.
+- Internal docs (`CHANGELOG.md`, `AUDIT.md`, `CLAUDE.md`, this README) are excluded from the build via `exclude:` in `_config.yml`.
